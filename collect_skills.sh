@@ -14,15 +14,15 @@ for path in "$@"; do
 
   if [ -f "$resolved" ] && [ "$(basename "$resolved")" = "SKILL.md" ]; then
     dest=$(dirname "$resolved")
-    ln -sfnv "$dest" "$SKILLS_DIR/$(basename "$dest")"
+    ln -srfnv "$dest" "$SKILLS_DIR/$(basename "$dest")"
   elif is_valid_skill_dir "$resolved"; then
-    ln -sfnv "$resolved" "$SKILLS_DIR/$(basename "$resolved")"
+    ln -srfnv "$resolved" "$SKILLS_DIR/$(basename "$resolved")"
   elif [ -d "$resolved" ]; then
     for sub in "$resolved"/*/; do
       sub="${sub%/}"
       [ -d "$sub" ] || continue
       if is_valid_skill_dir "$sub"; then
-        ln -sfnv "$sub" "$SKILLS_DIR/$(basename "$sub")"
+        ln -srfnv "$sub" "$SKILLS_DIR/$(basename "$sub")"
       fi
     done
   fi
